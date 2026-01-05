@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 41 to 60</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You've deployed a microservice called myapp1 to a Google Kubernetes Engine cluster using the YAML file specified below. You need to refactor this configuration so that the database password is not stored in plain text. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Store the database password inside the Docker image of the container, not in the YAML file.",
+"Store the database password inside a Secret object. Modify the YAML file to populate the DB_PASSWORD environment variable from the Secret.",
+"Store the database password inside a ConfigMap object. Modify the YAML file to populate the DB_PASSWORD environment variable from the ConfigMap.",
+"Store the database password in a file inside a Kubernetes persistent volume, and use a persistent volume claim to mount the volume to the container."
+],
+answer: 1
+},
+{
+q: "You are running an application on multiple virtual machines within a managed instance group and have autoscaling enabled. The autoscaling policy is configured so that additional instances are added to the group if the CPU utilization of instances goes above 80%. VMs are added until the instance group reaches its maximum limit of five VMs or until CPU utilization of instances lowers to 80%. The initial delay for HTTP health checks against the instances is set to 30 seconds. The virtual machine instances take around three minutes to become available for users. You observe that when the instance group autoscales, it adds more instances than necessary to support the levels of end-user traffic. You want to properly maintain instance group sizes when autoscaling. What should you do?",
+options: [
+"Set the maximum number of instances to 1.",
+"Decrease the maximum number of instances to 3.",
+"Use a TCP health check instead of an HTTP health check.",
+"Increase the initial delay of the HTTP health check to 200 seconds."
+],
+answer: 3
+},
+{
+q: "You need to select and configure compute resources for a set of batch processing jobs. These jobs take around 2 hours to complete and are run nightly. You want to minimize service costs. What should you do?",
+options: [
+"Select Google Kubernetes Engine. Use a single-node cluster with a small instance type.",
+"Select Google Kubernetes Engine. Use a three-node cluster with micro instance types.",
+"Select Compute Engine. Use preemptible VM instances of the appropriate standard machine type.",
+"Select Compute Engine. Use VM instance types that support micro bursting."
+],
+answer: 2
+},
+{
+q: "You recently deployed a new version of an application to App Engine and then discovered a bug in the release. You need to immediately revert to the prior version of the application. What should you do?",
+options: [
+"Run gcloud app restore.",
+"On the App Engine page of the GCP Console, select the application that needs to be reverted and click Revert.",
+"On the App Engine Versions page of the GCP Console, route 100% of the traffic to the previous version.",
+"Deploy the original version as a separate application and route traffic to it."
+],
+answer: 2
+},
+{
+q: "You deployed an App Engine application using gcloud app deploy, but it did not deploy to the intended project. You want to find out why this happened and where the application deployed. What should you do?",
+options: [
+"Check the app.yaml file for your application and check project settings.",
+"Check the web-application.xml file for your application and check project settings.",
+"Go to Deployment Manager and review application deployments.",
+"Go to Cloud Shell and run gcloud config list to review the Google Cloud configuration used for deployment."
+],
+answer: 3
+},
+{
+q: "You want to configure 10 Compute Engine instances for availability when maintenance occurs. Your requirements state that these instances should attempt to automatically restart if they crash. Also, the instances should be highly available including during system maintenance. What should you do?",
+options: [
+"Create an instance template for the instances. Set Automatic Restart to on. Set On-host maintenance to Migrate VM instance. Add the instance template to an instance group.",
+"Create an instance template for the instances. Set Automatic Restart to off. Set On-host maintenance to Terminate VM instances. Add the instance template to an instance group.",
+"Create an instance group for the instances. Set the Autohealing health check to healthy (HTTP).",
+"Create an instance group for the instances and disable retry machine creation."
+],
+answer: 0
+},
+{
+q: "You host a static website on Cloud Storage. Recently, you began to include links to PDF files on this site. Currently, when users click on the links to these PDF files, their browsers prompt them to save the file onto their local system. Instead, you want the clicked PDF files to be displayed within the browser window directly, without prompting the user to save the file locally. What should you do?",
+options: [
+"Enable Cloud CDN on the website frontend.",
+"Enable Share publicly on the PDF file objects.",
+"Set Content-Type metadata to application/pdf on the PDF file objects.",
+"Add a label to the storage bucket with key Content-Type and value application/pdf."
+],
+answer: 2
+},
+{
+q: "You have a virtual machine that is currently configured with 2 vCPUs and 4 GB of memory. It is running out of memory. You want to upgrade the virtual machine to have 8 GB of memory. What should you do?",
+options: [
+"Rely on live migration to move the workload to a machine with more memory.",
+"Use gcloud to add metadata to the VM specifying required memory.",
+"Stop the VM, change the machine type to n1-standard-8, and start the VM.",
+"Stop the VM, increase the memory to 8 GB, and start the VM."
+],
+answer: 3
+},
+{
+q: "You have production and test workloads that you want to deploy on Compute Engine. Production VMs need to be in a different subnet than the test VMs. All the VMs must be able to reach each other over Internal IP without creating additional routes. You need to set up VPC and the two subnets. Which configuration meets these requirements?",
+options: [
+"Create a single custom VPC with two subnets. Create each subnet in a different region and with a different CIDR range.",
+"Create a single custom VPC with two subnets. Create each subnet in the same region and with the same CIDR range.",
+"Create two custom VPCs, each with a single subnet, in different regions.",
+"Create two custom VPCs, each with a single subnet, in the same region."
+],
+answer: 0
+},
+{
+q: "You need to create an autoscaling managed instance group for an HTTPS web application. You want to make sure that unhealthy VMs are recreated. What should you do?",
+options: [
+"Create a health check on port 443 and use that when creating the managed instance group.",
+"Select multi-zone instead of single-zone when creating the managed instance group.",
+"Add a health-check label to the instance template.",
+"Add a startup script that sends a heartbeat to the metadata server."
+],
+answer: 0
+}
+,
+{
+q: "Your company has a 3-tier solution running on Compute Engine. Each tier has a service account that is associated with all instances within it. You need to enable communication on TCP port 8080 between tiers as follows: Instances in tier #1 must communicate with tier #2. Instances in tier #2 must communicate with tier #3. What should you do?",
+options: [
+"Create ingress firewall rules using IP ranges of the subnets for each tier.",
+"Create ingress firewall rules targeting instances by service account and allowing TCP:8080 from the previous tier's service account.",
+"Create ingress firewall rules targeting instances by service account and allowing all protocols from the previous tier's service account.",
+"Create egress firewall rules allowing TCP:8080 using IP ranges."
+],
+answer: 1
+},
+{
+q: "You are given a project with a single Virtual Private Cloud (VPC) and a single subnetwork in the us-central1 region. There is a Compute Engine instance hosting an application in this subnetwork. You need to deploy a new instance in the same project in the europe-west1 region. This new instance needs access to the application. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create a subnetwork in the same VPC in europe-west1 and create the new instance in that subnetwork using the first instance's private address as the endpoint.",
+"Create a new VPC and subnetwork in europe-west1, expose the application using an internal load balancer, and connect using the load balancer address.",
+"Create a subnetwork in the same VPC and use Cloud VPN to connect the two subnetworks.",
+"Create a new VPC, peer the VPCs, and use the first instance's private address."
+],
+answer: 0
+},
+{
+q: "Your projects incurred more costs than you expected last month. Your research reveals that a development GKE container emitted a huge number of logs, which resulted in higher costs. You want to disable the logs quickly using the minimum number of steps. What should you do?",
+options: [
+"Go to the Logs ingestion window in Stackdriver Logging and disable the log source for the GKE container resource.",
+"Go to the Logs ingestion window in Stackdriver Logging and disable the log source for the GKE Cluster Operations resource.",
+"Delete and recreate the GKE clusters without legacy logging enabled.",
+"Delete and recreate the GKE clusters without legacy monitoring enabled."
+],
+answer: 0
+},
+{
+q: "You have a website hosted on App Engine standard environment. You want 1% of your users to see a new test version of the website. You want to minimize complexity. What should you do?",
+options: [
+"Deploy the new version in the same application and use the --migrate option.",
+"Deploy the new version in the same application and use the --splits option to give a weight of 99 to the current version and 1 to the new version.",
+"Create a new App Engine application and proxy traffic to it.",
+"Create a new App Engine application and configure a load balancer."
+],
+answer: 1
+},
+{
+q: "You have a web application deployed as a managed instance group. You have a new version of the application to gradually deploy. Your web application is currently receiving live web traffic. You want to ensure that the available capacity does not decrease during the deployment. What should you do?",
+options: [
+"Perform a rolling-action start-update with maxSurge set to 0 and maxUnavailable set to 1.",
+"Perform a rolling-action start-update with maxSurge set to 1 and maxUnavailable set to 0.",
+"Create a new managed instance group and switch traffic after deployment.",
+"Update the instance template and manually delete instances."
+],
+answer: 1
+},
+{
+q: "You are building an application that stores relational data from users. Users across the globe will use this application. Your CTO is concerned about the scaling requirements because the size of the user base is unknown. You need to implement a database solution that can scale with your user growth with minimum configuration changes. Which storage solution should you use?",
+options: [
+"Cloud SQL",
+"Cloud Spanner",
+"Cloud Firestore",
+"Cloud Datastore"
+],
+answer: 1
+},
+{
+q: "You are the organization and billing administrator for your company. The engineering team has the Project Creator role on the organization. You do not want the engineering team to be able to link projects to the billing account. Only the finance team should be able to link a project to a billing account, but they should not be able to make any other changes to projects. What should you do?",
+options: [
+"Assign the finance team only the Billing Account User role on the billing account.",
+"Assign the engineering team only the Billing Account User role on the billing account.",
+"Assign the finance team the Billing Account User role on the billing account and the Project Billing Manager role on the organization.",
+"Assign the engineering team the Billing Account User role on the billing account and the Project Billing Manager role on the organization."
+],
+answer: 0
+},
+{
+q: "You have an application running in Google Kubernetes Engine (GKE) with cluster autoscaling enabled. The application exposes a TCP endpoint. There are several replicas of this application. You have a Compute Engine instance in the same region but in another Virtual Private Cloud (VPC) that has no overlapping IP ranges. This instance needs to connect to the application on GKE. You want to minimize effort. What should you do?",
+options: [
+"Create a Service of type LoadBalancer and connect using its external address.",
+"Create a NodePort service and use a proxy VM between VPCs.",
+"Create an internal LoadBalancer service, peer the VPCs, and connect using the load balancer address.",
+"Create a LoadBalancer service and secure it with Cloud Armor."
+],
+answer: 2
+},
+{
+q: "Your organization is a financial company that needs to store audit log files for 3 years. Your organization has hundreds of Google Cloud projects. You need to implement a cost-effective approach for log file retention. What should you do?",
+options: [
+"Export audit logs to BigQuery.",
+"Export audit logs to a Coldline Storage bucket.",
+"Use custom scripts to copy logs to BigQuery.",
+"Export logs to Pub/Sub and store them in Cloud SQL."
+],
+answer: 1
+},
+{
+q: "You want to run a single caching HTTP reverse proxy on GCP for a latency-sensitive website. This reverse proxy consumes almost no CPU. You want to have a 30-GB in-memory cache and need an additional 2 GB of memory for other processes. You want to minimize cost. How should you run this reverse proxy?",
+options: [
+"Create a Cloud Memorystore for Redis instance with 32-GB capacity.",
+"Run it on Compute Engine using a custom machine type with 6 vCPUs and 32 GB memory.",
+"Run it on GKE using n1-standard-32 nodes.",
+"Run it on Compute Engine using n1-standard-1 and attach a 32-GB SSD disk."
+],
+answer: 0
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

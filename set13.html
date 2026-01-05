@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 241 to 260</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You want to deploy a backend API that automatically scales, supports HTTPS by default, and requires minimal infrastructure management. What should you do?",
+options: [
+"Deploy the API on Compute Engine with a managed instance group.",
+"Deploy the API on App Engine flexible environment.",
+"Deploy the API on Cloud Run.",
+"Deploy the API on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You are running a Google Kubernetes Engine (GKE) cluster and want to ensure that pods are automatically rescheduled if a node fails. What should you do?",
+options: [
+"Enable node auto-upgrade.",
+"Enable node auto-repair.",
+"Use a managed instance group for nodes.",
+"Configure pod replication using Deployments."
+],
+answer: 3
+},
+{
+q: "You want to ensure that only approved VM images can be used when creating Compute Engine instances in your organization. What should you do?",
+options: [
+"Use IAM roles to restrict image usage.",
+"Use Organization Policy constraints to restrict allowed images.",
+"Create firewall rules to block unapproved images.",
+"Manually review all VM creation requests."
+],
+answer: 1
+},
+{
+q: "You need to process large amounts of log data stored in Cloud Storage using SQL queries. You want to minimize data movement. What should you do?",
+options: [
+"Load the data into Cloud SQL.",
+"Use BigQuery external tables to query the data directly.",
+"Export the data to BigQuery using Dataflow.",
+"Copy the data to Compute Engine and process it locally."
+],
+answer: 1
+},
+{
+q: "You want to deploy a stateful application on Google Kubernetes Engine that requires persistent storage. What should you do?",
+options: [
+"Use emptyDir volumes.",
+"Use PersistentVolumeClaims backed by Persistent Disks.",
+"Store data inside container images.",
+"Use Local SSD volumes."
+],
+answer: 1
+},
+{
+q: "You want to restrict outbound internet access from Compute Engine instances while still allowing access to Google APIs. What should you do?",
+options: [
+"Use Cloud NAT for outbound access.",
+"Remove external IP addresses and enable Private Google Access.",
+"Block outbound traffic using firewall rules.",
+"Assign public IPs and restrict access."
+],
+answer: 1
+},
+{
+q: "You need to design a solution that provides asynchronous communication between microservices with at-least-once delivery. Which service should you use?",
+options: [
+"Cloud Tasks",
+"Cloud Scheduler",
+"Cloud Pub/Sub",
+"Cloud Functions"
+],
+answer: 2
+},
+{
+q: "You want to store data backups that are rarely accessed and need the lowest storage cost. Which Cloud Storage class should you use?",
+options: [
+"Standard",
+"Nearline",
+"Coldline",
+"Archive"
+],
+answer: 3
+},
+{
+q: "You are running workloads on Compute Engine and want to authenticate securely to Google Cloud APIs without managing credentials. What should you do?",
+options: [
+"Use a service account attached to the VM.",
+"Create and store a service account key.",
+"Use OAuth tokens from a user account.",
+"Store credentials in environment variables."
+],
+answer: 0
+},
+{
+q: "You want to allow only internal services within your VPC to access a backend application running on Compute Engine. What should you do?",
+options: [
+"Assign only internal IP addresses and use firewall rules.",
+"Expose the application using a public load balancer.",
+"Use Cloud Armor to restrict access.",
+"Enable Identity-Aware Proxy (IAP)."
+],
+answer: 0
+}
+,
+{
+q: "You want to deploy an event-driven application that reacts to object uploads in Cloud Storage and scales automatically. You want to minimize infrastructure management. What should you do?",
+options: [
+"Deploy the application on Compute Engine and poll Cloud Storage.",
+"Deploy the application on App Engine flexible environment.",
+"Use Cloud Functions triggered by Cloud Storage events.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You are operating a Google Kubernetes Engine (GKE) cluster and want to ensure that applications remain available during node maintenance. What should you do?",
+options: [
+"Enable node auto-upgrade only.",
+"Configure PodDisruptionBudgets for your workloads.",
+"Disable node maintenance windows.",
+"Use preemptible nodes."
+],
+answer: 1
+},
+{
+q: "You want to securely store API keys and application secrets and allow fine-grained access control. What should you do?",
+options: [
+"Store secrets in environment variables.",
+"Store secrets in Cloud Storage buckets.",
+"Use Secret Manager to store and manage secrets.",
+"Encrypt secrets manually and store them in source control."
+],
+answer: 2
+},
+{
+q: "You need to provide a globally available endpoint for an HTTP application with low latency and automatic scaling. What should you do?",
+options: [
+"Deploy the application on a single Compute Engine VM.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You want to restrict the creation of external IP addresses for Compute Engine instances in your organization. What should you do?",
+options: [
+"Use IAM roles to restrict external IP creation.",
+"Use firewall rules to block external access.",
+"Use Organization Policy constraints to restrict external IP usage.",
+"Manually review all VM creation requests."
+],
+answer: 2
+},
+{
+q: "You are designing a solution that requires durable message delivery between decoupled services with fan-out capabilities. Which Google Cloud service should you use?",
+options: [
+"Cloud Tasks",
+"Cloud Scheduler",
+"Cloud Pub/Sub",
+"Cloud Functions"
+],
+answer: 2
+},
+{
+q: "You want to run a containerized workload that requires full control over the underlying operating system. What should you do?",
+options: [
+"Deploy the workload on Cloud Run.",
+"Deploy the workload on App Engine standard environment.",
+"Deploy the workload on Google Kubernetes Engine.",
+"Deploy the workload on Compute Engine."
+],
+answer: 3
+},
+{
+q: "You need to store shared files that are accessed concurrently by multiple Compute Engine instances. What should you use?",
+options: [
+"Persistent Disk",
+"Cloud Storage",
+"Cloud Filestore",
+"Local SSD"
+],
+answer: 2
+},
+{
+q: "You want to enforce that only approved APIs are enabled across all projects in your organization. What should you do?",
+options: [
+"Manually disable APIs in each project.",
+"Use Organization Policy constraints to control API usage.",
+"Use firewall rules to restrict API access.",
+"Use IAM roles to restrict API access."
+],
+answer: 1
+},
+{
+q: "You are designing a disaster recovery solution that requires minimal recovery time for a Compute Engine application. What should you do?",
+options: [
+"Use snapshots and restore manually when needed.",
+"Deploy the application in multiple regions with load balancing.",
+"Back up the application weekly to Cloud Storage.",
+"Use preemptible VMs for redundancy."
+],
+answer: 1
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

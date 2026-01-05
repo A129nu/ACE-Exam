@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 61 to 80</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You are hosting an application on bare-metal servers in your own data center. The application needs access to Cloud Storage. However, security policies prevent the servers hosting the application from having public IP addresses or access to the internet. You want to follow Google-recommended practices to provide the application with access to Cloud Storage. What should you do?",
+options: [
+"Use nslookup to get the IP address for storage.googleapis.com and allow egress traffic only to those IPs.",
+"Create a Cloud VPN tunnel and use a proxy VM in Google Cloud to access Cloud Storage.",
+"Migrate the servers to Compute Engine and use an internal load balancer as a proxy.",
+"Create a Cloud VPN or Interconnect, advertise 199.36.153.4/30, and configure DNS to resolve *.googleapis.com to restricted.googleapis.com."
+],
+answer: 3
+},
+{
+q: "You want to deploy an application on Cloud Run that processes messages from a Cloud Pub/Sub topic. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create a Cloud Function triggered by Pub/Sub and call Cloud Run from the function.",
+"Grant the Pub/Sub Subscriber role to Cloud Run and pull messages from a subscription.",
+"Create a service account, grant Cloud Run Invoker role, and configure a Pub/Sub push subscription using Cloud Run as the endpoint.",
+"Deploy the application on Cloud Run on GKE and forward messages internally."
+],
+answer: 2
+},
+{
+q: "You need to deploy an application, which is packaged in a container image, in a new project. The application exposes an HTTP endpoint and receives very few requests per day. You want to minimize costs. What should you do?",
+options: [
+"Deploy the container on Cloud Run.",
+"Deploy the container on Cloud Run on GKE.",
+"Deploy the container on App Engine Flexible.",
+"Deploy the container on GKE with autoscaling enabled."
+],
+answer: 0
+},
+{
+q: "Your company has an existing GCP organization with hundreds of projects and a billing account. Your company recently acquired another company that also has hundreds of projects and its own billing account. You want to consolidate all GCP costs onto a single invoice as of tomorrow. What should you do?",
+options: [
+"Link the acquired company’s projects to your company’s billing account.",
+"Export billing data from both organizations into the same BigQuery dataset.",
+"Migrate the acquired company’s projects into your organization and then link billing.",
+"Create a new organization and billing account and migrate all projects."
+],
+answer: 0
+},
+{
+q: "You built an application on Google Cloud that uses Cloud Spanner. Your support team needs to monitor the environment but should not have access to table data. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Add the support team group to the roles/monitoring.viewer role.",
+"Add the support team group to the roles/spanner.databaseUser role.",
+"Add the support team group to the roles/spanner.databaseReader role.",
+"Add the support team group to the roles/stackdriver.accounts.viewer role."
+],
+answer: 0
+},
+{
+q: "For analysis purposes, you need to send all the logs from all of your Compute Engine instances to a BigQuery dataset called platform-logs. You have already installed the Cloud Logging agent on all the instances. You want to minimize cost. What should you do?",
+options: [
+"Give BigQuery Data Editor role to instance service accounts and configure metadata-based export.",
+"Create a Pub/Sub sink and process logs using a Cloud Function.",
+"Create a logs export in Cloud Logging and select BigQuery as the sink destination.",
+"Use a scheduled Cloud Function to insert logs into BigQuery."
+],
+answer: 2
+},
+{
+q: "You are using Deployment Manager to create a Google Kubernetes Engine cluster. Using the same Deployment Manager deployment, you also want to create a DaemonSet in the kube-system namespace of the cluster. You want a solution that uses the fewest possible services. What should you do?",
+options: [
+"Add the cluster’s API as a new Type Provider in Deployment Manager and use it to create the DaemonSet.",
+"Use Deployment Manager Runtime Configurator to create a Config resource for the DaemonSet.",
+"Create a Compute Engine VM with a startup script that runs kubectl to create the DaemonSet.",
+"Add metadata to the cluster definition containing the DaemonSet manifest."
+],
+answer: 0
+},
+{
+q: "You are building an application that will run in your data center and use Google Cloud APIs such as AutoML. You created a service account with appropriate permissions. You need to enable authentication from your on-premises environment. What should you do?",
+options: [
+"Use service account credentials directly without a key file.",
+"Use gcloud to create a key file for the service account and use it for authentication.",
+"Set up Direct Interconnect to enable authentication.",
+"Grant a user account the same permissions as the service account."
+],
+answer: 1
+},
+{
+q: "You are using Container Registry to store container images in one project and want to create a GKE cluster in another project. You want to ensure Kubernetes can pull images from Container Registry. What should you do?",
+options: [
+"Grant the Storage Object Viewer role to the GKE node service account in the image project.",
+"Select Allow full access to all Cloud APIs when creating the GKE cluster.",
+"Create a service account with a P12 key and configure imagePullSecrets.",
+"Configure ACLs on individual images to allow read access."
+],
+answer: 0
+},
+{
+q: "You deployed a new application inside your Google Kubernetes Engine cluster and notice that one of the pods is stuck in the PENDING state. You want to find out why. What should you do?",
+options: [
+"Review the Service object for error messages.",
+"Review the Deployment object for error messages.",
+"Describe the Pod and check for warning messages.",
+"View the container logs for the Pod."
+],
+answer: 2
+}
+,
+{
+q: "You are setting up a Windows VM on Compute Engine and want to make sure you can log in to the VM via RDP. What should you do?",
+options: [
+"After the VM has been created, use your Google Account credentials to log in to the VM.",
+"After the VM has been created, use gcloud compute reset-windows-password to retrieve the login credentials for the VM.",
+"When creating the VM, add metadata to the instance using 'windows-password' as the key and a password as the value.",
+"After the VM has been created, download the JSON private key for the default Compute Engine service account and use the credentials to log in to the VM."
+],
+answer: 1
+},
+{
+q: "You want to configure an SSH connection to a single Compute Engine instance for users in the dev1 group. This instance is the only resource in this particular Google Cloud Platform project that the dev1 users should be able to connect to. What should you do?",
+options: [
+"Set metadata to enable-oslogin=true for the instance. Grant the dev1 group the compute.osLogin role. Direct them to use the Cloud Shell to ssh to that instance.",
+"Set metadata to enable-oslogin=true for the instance. Set the service account to no service account for that instance. Direct them to use the Cloud Shell to ssh to that instance.",
+"Enable block project-wide keys for the instance. Generate an SSH key for each user in the dev1 group. Distribute the keys and direct them to use third-party tools.",
+"Enable block project-wide keys for the instance. Generate a single SSH key and associate it with that instance. Distribute the key to dev1 users."
+],
+answer: 0
+},
+{
+q: "You need to produce a list of the enabled Google Cloud Platform APIs for a GCP project using the gcloud command line in the Cloud Shell. The project name is my-project. What should you do?",
+options: [
+"Run gcloud projects list to get the project ID, and then run gcloud services list --project <project ID>.",
+"Run gcloud init to set the current project to my-project, and then run gcloud services list --available.",
+"Run gcloud info to view the account value, and then run gcloud services list --account <Account>.",
+"Run gcloud projects describe <project ID> to verify the project value, and then run gcloud services list --available."
+],
+answer: 0
+},
+{
+q: "You are building a new version of an application hosted in an App Engine environment. You want to test the new version with 1% of users before you completely switch your application over to the new version. What should you do?",
+options: [
+"Deploy the new version of your application in Google Kubernetes Engine and split traffic using the GCP Console.",
+"Deploy the new version of your application in a Compute Engine instance and split traffic using the GCP Console.",
+"Deploy the new version as a separate application in App Engine and split traffic between the two applications.",
+"Deploy the new version of your application in App Engine and split traffic between the current and new versions."
+],
+answer: 3
+},
+{
+q: "You need to provide a cost estimate for a Kubernetes cluster using the GCP pricing calculator. Your workload requires high IOPs, and you will also be using disk snapshots. You start by entering the number of nodes, average hours, and average days. What should you do next?",
+options: [
+"Fill in local SSD, persistent disk storage, and snapshot storage.",
+"Fill in local SSD and add estimated cost for cluster management.",
+"Select Add GPUs and fill in persistent disk storage and snapshot storage.",
+"Select Add GPUs and add estimated cost for cluster management."
+],
+answer: 0
+},
+{
+q: "You are using Google Kubernetes Engine with autoscaling enabled to host a new application. You want to expose this application to the public using HTTPS on a public IP address. What should you do?",
+options: [
+"Create a Kubernetes Service of type NodePort for your application, and create a Kubernetes Ingress to expose this Service via a Cloud Load Balancer.",
+"Create a Kubernetes Service of type ClusterIP and configure DNS to use the Service IP.",
+"Create a Kubernetes Service of type NodePort and expose port 443 on each node.",
+"Create a HAProxy pod and forward public traffic using iptables rules."
+],
+answer: 0
+},
+{
+q: "You need to enable traffic between multiple groups of Compute Engine instances that are running in two different GCP projects. Each group of instances is running in its own VPC. What should you do?",
+options: [
+"Verify both projects are in a GCP Organization. Create a new VPC and add all instances.",
+"Verify both projects are in a GCP Organization. Share the VPC from one project and have the other project use the shared VPC.",
+"Verify you are Project Administrator of both projects. Create two new VPCs and add all instances.",
+"Verify you are Project Administrator of both projects. Create a new VPC and add all instances."
+],
+answer: 1
+},
+{
+q: "You want to add a new auditor to a Google Cloud Platform project. The auditor should be allowed to read, but not modify, all project items. How should you configure the auditor's permissions?",
+options: [
+"Create a custom role with view-only project permissions and assign it to the auditor.",
+"Create a custom role with view-only service permissions and assign it to the auditor.",
+"Assign the built-in IAM Project Viewer role to the auditor.",
+"Assign the built-in IAM Service Viewer role to the auditor."
+],
+answer: 2
+},
+{
+q: "You are operating a Google Kubernetes Engine (GKE) cluster for your company where different teams can run non-production workloads. Your Machine Learning (ML) team needs access to Nvidia Tesla P100 GPUs. What should you do?",
+options: [
+"Create a new node pool with GPU-enabled machine types and grant access to the ML team.",
+"Add GPUs to the existing node pool and grant access to the ML team.",
+"Deploy GPU workloads on preemptible CPU-only nodes.",
+"Use Cloud TPUs instead of GPUs for ML workloads."
+],
+answer: 0
+},
+{
+q: "You want to deploy an application on App Engine Flexible Environment that uses custom runtime and Docker. You want to ensure the application is resilient and scales properly. What should you do?",
+options: [
+"Use manual scaling and set the number of instances to 1.",
+"Use basic scaling with max_instances set to 1.",
+"Use automatic scaling with appropriate scaling parameters.",
+"Disable scaling and rely on App Engine defaults."
+],
+answer: 2
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

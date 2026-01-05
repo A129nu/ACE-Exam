@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 81 to 100</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You are operating a Google Kubernetes Engine (GKE) cluster for your company where different teams can run non-production workloads. Your Machine Learning (ML) team needs access to Nvidia Tesla P100 GPUs. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create a new node pool with GPU-enabled machine types and grant access to the ML team.",
+"Add GPUs to the existing default node pool and grant access to the ML team.",
+"Deploy GPU workloads on preemptible CPU-only nodes.",
+"Use Cloud TPUs instead of GPUs for all ML workloads."
+],
+answer: 0
+},
+{
+q: "You want to deploy an application on App Engine flexible environment that uses a custom runtime and Docker. You want to ensure that the application is resilient and can scale automatically. What should you do?",
+options: [
+"Use manual scaling and configure a single instance.",
+"Use basic scaling with max_instances set to 1.",
+"Use automatic scaling with appropriate scaling parameters.",
+"Disable scaling and rely on App Engine defaults."
+],
+answer: 2
+},
+{
+q: "You are managing a Google Cloud project that contains several Compute Engine instances. You want to ensure that the instances can only communicate with each other using internal IP addresses and cannot be accessed from the public internet. What should you do?",
+options: [
+"Remove all external IP addresses from the instances.",
+"Create firewall rules to deny ingress traffic from 0.0.0.0/0.",
+"Enable Private Google Access on the subnet.",
+"Use Identity-Aware Proxy (IAP) for SSH access."
+],
+answer: 0
+},
+{
+q: "You have a Cloud SQL instance that is used by multiple applications. You want to ensure high availability and automatic failover for this instance. What should you do?",
+options: [
+"Create a read replica in another region.",
+"Enable high availability when creating the Cloud SQL instance.",
+"Use manual backups and restore when needed.",
+"Export the database to Cloud Storage regularly."
+],
+answer: 1
+},
+{
+q: "You want to control access to Google Cloud resources using groups instead of individual user accounts. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create Google Groups in Cloud Identity and assign IAM roles to the groups.",
+"Create custom IAM roles for each user.",
+"Assign IAM roles directly to individual user accounts.",
+"Use service accounts instead of user accounts."
+],
+answer: 0
+},
+{
+q: "You need to store application logs for long-term archival at the lowest possible cost. You do not need frequent access to these logs. Which storage option should you use?",
+options: [
+"Cloud Storage Standard",
+"Cloud Storage Nearline",
+"Cloud Storage Coldline",
+"Cloud Storage Regional"
+],
+answer: 2
+},
+{
+q: "You are deploying a stateless web application on Compute Engine. You want to ensure that traffic is evenly distributed across instances and that failed instances are automatically replaced. What should you do?",
+options: [
+"Use an unmanaged instance group with a network load balancer.",
+"Use a managed instance group with an HTTP(S) load balancer.",
+"Deploy the application on a single large VM.",
+"Use Cloud DNS to distribute traffic."
+],
+answer: 1
+},
+{
+q: "You want to grant a third-party auditor read-only access to all resources in a specific Google Cloud project. What should you do?",
+options: [
+"Assign the Project Editor role to the auditor.",
+"Assign the Project Viewer role to the auditor.",
+"Create a custom role with full permissions.",
+"Assign the Security Reviewer role to the auditor."
+],
+answer: 1
+},
+{
+q: "You need to move large amounts of data from an on-premises data center to Google Cloud. The transfer will take several weeks over the network. You want to minimize operational overhead. What should you do?",
+options: [
+"Use gsutil to upload the data over the internet.",
+"Use Transfer Appliance to move the data.",
+"Set up a Cloud VPN and copy the data.",
+"Compress the data and upload it manually."
+],
+answer: 1
+},
+{
+q: "You are using BigQuery to analyze large datasets. You want to reduce query costs while maintaining performance. What should you do?",
+options: [
+"Use SELECT * in all queries.",
+"Partition and cluster your BigQuery tables.",
+"Export data to Cloud Storage before querying.",
+"Run queries during off-peak hours only."
+],
+answer: 1
+}
+,
+{
+q: "You are operating a Google Kubernetes Engine (GKE) cluster and want to allow only internal traffic to access an internal application running on the cluster. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create a Kubernetes Service of type LoadBalancer with an internal load balancer annotation.",
+"Create a Kubernetes Service of type NodePort and restrict access using firewall rules.",
+"Expose the application using an Ingress with a public IP and restrict access using Cloud Armor.",
+"Use a ClusterIP service and configure external DNS to point to it."
+],
+answer: 0
+},
+{
+q: "You want to schedule a daily job that processes data using BigQuery SQL queries. You want the solution to be serverless and cost-effective. What should you do?",
+options: [
+"Use Cloud Scheduler to trigger a Cloud Function that runs the BigQuery query.",
+"Create a Compute Engine VM and use cron to run the query.",
+"Use Cloud Composer with a daily DAG.",
+"Use Dataflow with a scheduled job."
+],
+answer: 0
+},
+{
+q: "You need to ensure that a Cloud Run service can be invoked only by authenticated users within your organization. What should you do?",
+options: [
+"Make the Cloud Run service public and rely on application-level authentication.",
+"Disable unauthenticated access and grant the Cloud Run Invoker role to the required users or groups.",
+"Place the Cloud Run service behind a public HTTP(S) load balancer.",
+"Deploy the service on App Engine instead of Cloud Run."
+],
+answer: 1
+},
+{
+q: "You want to store structured, relational data that requires strong consistency and horizontal scalability across regions. Which Google Cloud database should you use?",
+options: [
+"Cloud SQL",
+"Cloud Spanner",
+"Cloud Bigtable",
+"Cloud Firestore in Native mode"
+],
+answer: 1
+},
+{
+q: "You are running workloads on Compute Engine and want to reduce costs for fault-tolerant batch jobs. What should you do?",
+options: [
+"Use preemptible VM instances.",
+"Use sole-tenant nodes.",
+"Use larger machine types to finish jobs faster.",
+"Disable automatic restarts."
+],
+answer: 0
+},
+{
+q: "You need to restrict who can create new projects in your Google Cloud organization. You want only a small set of administrators to be able to create projects. What should you do?",
+options: [
+"Remove the Project Creator role from all users at the organization level.",
+"Delete existing projects created by non-admin users.",
+"Disable billing accounts temporarily.",
+"Move all projects into folders."
+],
+answer: 0
+},
+{
+q: "You are storing sensitive objects in Cloud Storage and want to ensure that data is encrypted using customer-managed encryption keys (CMEK). What should you do?",
+options: [
+"Use default Google-managed encryption keys.",
+"Create and use Cloud KMS keys and configure the bucket to use CMEK.",
+"Enable SSL/TLS for all access to the bucket.",
+"Store the objects in a private bucket."
+],
+answer: 1
+},
+{
+q: "You want to ensure that logs from all Google Cloud services in a project are retained for compliance purposes. What should you do?",
+options: [
+"Rely on the default Cloud Logging retention period.",
+"Create log sinks to export logs to Cloud Storage or BigQuery.",
+"Enable debug logging for all services.",
+"Archive logs manually on a regular basis."
+],
+answer: 1
+},
+{
+q: "You are designing a disaster recovery strategy for a critical application running on Compute Engine. You want to minimize recovery time objective (RTO). What should you do?",
+options: [
+"Use snapshots and restore VMs manually when needed.",
+"Deploy the application in multiple regions with load balancing.",
+"Back up data weekly to Cloud Storage.",
+"Use preemptible VMs in a single region."
+],
+answer: 1
+},
+{
+q: "You want to allow a third-party application to access specific Google Cloud resources without sharing user credentials. What should you do?",
+options: [
+"Create and use a service account with the required IAM roles.",
+"Share a user account username and password securely.",
+"Grant the application Project Editor role.",
+"Use OAuth with a personal Google account."
+],
+answer: 0
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

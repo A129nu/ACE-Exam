@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 221 to 240</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You want to deploy a web application that must handle unpredictable traffic spikes and automatically scale down to zero when not in use. You want to minimize operational overhead. What should you do?",
+options: [
+"Deploy the application on Compute Engine using a managed instance group.",
+"Deploy the application on App Engine flexible environment.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You need to ensure that a Google Kubernetes Engine (GKE) cluster automatically repairs unhealthy nodes. What should you do?",
+options: [
+"Enable node auto-upgrade.",
+"Enable node auto-repair.",
+"Enable cluster autoscaling.",
+"Manually monitor and recreate nodes."
+],
+answer: 1
+},
+{
+q: "You want to restrict which Google Cloud APIs can be accessed from within your VPC to prevent data exfiltration. What should you do?",
+options: [
+"Disable unused APIs in the API Library.",
+"Use firewall rules to block API traffic.",
+"Use VPC Service Controls to define a service perimeter.",
+"Use IAM roles to restrict API access."
+],
+answer: 2
+},
+{
+q: "You are migrating a mission-critical application from on-premises to Google Cloud. The application requires consistent network performance and low latency connectivity to your on-premises systems. What should you do?",
+options: [
+"Use Cloud VPN for connectivity.",
+"Use Dedicated Interconnect for connectivity.",
+"Use public IP addresses with firewall rules.",
+"Deploy the application on App Engine."
+],
+answer: 1
+},
+{
+q: "You want to store audit logs for long-term retention at the lowest possible cost. The logs are rarely accessed. Which Cloud Storage class should you use?",
+options: [
+"Standard",
+"Nearline",
+"Coldline",
+"Archive"
+],
+answer: 3
+},
+{
+q: "You need to securely provide temporary access to objects stored in Cloud Storage for external users who do not have Google accounts. What should you do?",
+options: [
+"Make the objects public and remove access later.",
+"Create signed URLs with an expiration time.",
+"Grant the users Storage Object Viewer role.",
+"Copy the objects to another bucket."
+],
+answer: 1
+},
+{
+q: "You want to deploy a containerized background processing service that automatically scales based on demand and requires minimal infrastructure management. What should you do?",
+options: [
+"Deploy the service on Compute Engine.",
+"Deploy the service on App Engine flexible environment.",
+"Deploy the service on Cloud Run.",
+"Deploy the service on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You want to ensure that Compute Engine instances automatically restart after crashes and remain available during host maintenance. What should you do?",
+options: [
+"Enable automatic restart and set on-host maintenance to Migrate VM.",
+"Enable automatic restart and set on-host maintenance to Terminate VM.",
+"Disable automatic restart and rely on snapshots.",
+"Use preemptible VM instances."
+],
+answer: 0
+},
+{
+q: "You want to collect and analyze application logs using SQL queries. What should you do?",
+options: [
+"Export logs to Cloud Storage and analyze manually.",
+"Export logs to BigQuery and use SQL queries.",
+"Use Cloud Trace to analyze logs.",
+"Use Cloud Monitoring dashboards only."
+],
+answer: 1
+},
+{
+q: "You are designing a solution that requires decoupled, asynchronous communication between microservices. Which Google Cloud service should you use?",
+options: [
+"Cloud Tasks",
+"Cloud Scheduler",
+"Cloud Pub/Sub",
+"Cloud Functions"
+],
+answer: 2
+}
+,
+{
+q: "You want to deploy an application that processes HTTP requests and needs to automatically scale based on demand. The application should not incur costs when it is not being used. What should you do?",
+options: [
+"Deploy the application on Compute Engine using a managed instance group.",
+"Deploy the application on App Engine flexible environment.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You are managing a Google Kubernetes Engine (GKE) cluster and want to ensure that nodes are automatically upgraded to supported Kubernetes versions. What should you do?",
+options: [
+"Enable node auto-repair.",
+"Enable node auto-upgrade.",
+"Enable cluster autoscaling.",
+"Recreate the cluster manually on a schedule."
+],
+answer: 1
+},
+{
+q: "You want to prevent data exfiltration by restricting access to Google Cloud services from resources inside your VPC network. What should you do?",
+options: [
+"Disable unused APIs in the API Library.",
+"Restrict access using IAM roles only.",
+"Use VPC Service Controls to create a service perimeter.",
+"Use firewall rules to block outbound traffic."
+],
+answer: 2
+},
+{
+q: "You need to migrate a large dataset from an on-premises data center to Google Cloud. The dataset is several hundreds of terabytes in size, and network bandwidth is limited. What should you do?",
+options: [
+"Transfer the data using gsutil over the public internet.",
+"Use Transfer Appliance to move the data.",
+"Set up Cloud VPN and copy the data.",
+"Compress the data and upload it manually."
+],
+answer: 1
+},
+{
+q: "You want to ensure that all Compute Engine instances comply with your organization’s security standards, such as disabling IP forwarding. What should you do?",
+options: [
+"Manually configure each VM after creation.",
+"Use startup scripts to enforce the settings.",
+"Use Organization Policy constraints to enforce the settings.",
+"Use firewall rules to restrict traffic."
+],
+answer: 2
+},
+{
+q: "You want to deploy a web application that uses WebSockets and must scale automatically with minimal operational effort. What should you do?",
+options: [
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Compute Engine using a managed instance group.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You need to store backups that are accessed extremely infrequently and must be retained for many years at the lowest possible cost. Which Cloud Storage class should you use?",
+options: [
+"Standard",
+"Nearline",
+"Coldline",
+"Archive"
+],
+answer: 3
+},
+{
+q: "You want to securely store and manage encryption keys used by your applications and be able to rotate them easily. What should you do?",
+options: [
+"Store keys in environment variables.",
+"Store keys in Cloud Storage.",
+"Use Cloud Key Management Service (KMS).",
+"Encrypt keys manually and store them in source control."
+],
+answer: 2
+},
+{
+q: "You are designing a solution that requires real-time ingestion and processing of streaming events at scale. Which Google Cloud service should you use?",
+options: [
+"Cloud Pub/Sub",
+"Cloud Scheduler",
+"Cloud Tasks",
+"Cloud Functions"
+],
+answer: 0
+},
+{
+q: "You want to give a security auditor read-only access to view IAM policies and audit logs across all projects in your organization. What should you do?",
+options: [
+"Assign the Project Viewer role in each project.",
+"Create a Google Group and assign it the Security Reviewer role at the organization level.",
+"Create a custom IAM role with read-only permissions.",
+"Export audit logs to BigQuery and grant access there."
+],
+answer: 1
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

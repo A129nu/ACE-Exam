@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 141 to 160</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You are running a mission-critical application on Compute Engine. You want to ensure that the application remains available even if an entire zone becomes unavailable. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Deploy the application on a single large VM with frequent backups.",
+"Deploy the application across multiple zones using a managed instance group and a load balancer.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on a single VM and enable live migration."
+],
+answer: 1
+},
+{
+q: "You want to give a third-party vendor temporary access to upload files to a specific Cloud Storage bucket. The vendor should not be able to view or delete existing objects. What should you do?",
+options: [
+"Grant the vendor the Storage Object Admin role on the bucket.",
+"Grant the vendor the Storage Object Creator role on the bucket.",
+"Create signed URLs for uploading files.",
+"Make the bucket public for uploads."
+],
+answer: 1
+},
+{
+q: "You are designing a solution that requires storing large amounts of time-series data with very high write throughput and low latency reads. Which Google Cloud service should you use?",
+options: [
+"Cloud SQL",
+"Cloud Spanner",
+"Cloud Bigtable",
+"Cloud Firestore"
+],
+answer: 2
+},
+{
+q: "You want to ensure that sensitive configuration values such as API keys are not hard-coded into your application source code. What should you do?",
+options: [
+"Store the values in environment variables in the source code repository.",
+"Store the values in Cloud Storage and read them at runtime.",
+"Store the values in Secret Manager and access them securely at runtime.",
+"Encrypt the values manually and store them in the source code."
+],
+answer: 2
+},
+{
+q: "You are running a Google Kubernetes Engine (GKE) cluster with multiple namespaces. You want to limit CPU and memory usage for workloads in a specific namespace. What should you do?",
+options: [
+"Create ResourceQuota and LimitRange objects in the namespace.",
+"Configure node taints and tolerations.",
+"Create separate node pools for each namespace.",
+"Use pod affinity and anti-affinity rules."
+],
+answer: 0
+},
+{
+q: "You want to automate the creation and management of Google Cloud resources using declarative configuration files. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Use custom scripts with gcloud commands.",
+"Use Terraform with Google Cloud provider.",
+"Use Deployment Manager to manage resources.",
+"Manually create resources using the Cloud Console."
+],
+answer: 2
+},
+{
+q: "You are building an application that needs to send emails based on events occurring in your system. You want the solution to scale automatically and require minimal management. What should you do?",
+options: [
+"Run a mail server on Compute Engine.",
+"Use Cloud Functions triggered by events to send emails via an external email service.",
+"Use Cloud Scheduler with a Compute Engine VM.",
+"Use App Engine standard environment with a custom mail server."
+],
+answer: 1
+},
+{
+q: "You need to restrict outbound internet access from Compute Engine instances while still allowing them to access Google APIs. What should you do?",
+options: [
+"Remove external IP addresses and enable Private Google Access on the subnet.",
+"Use firewall rules to block outbound traffic to the internet.",
+"Configure Cloud Armor to restrict outbound traffic.",
+"Use Identity-Aware Proxy for outbound access."
+],
+answer: 0
+},
+{
+q: "You want to deploy a stateful application that requires shared file storage across multiple Compute Engine instances. Which Google Cloud service should you use?",
+options: [
+"Persistent Disk",
+"Cloud Storage",
+"Cloud Filestore",
+"Local SSD"
+],
+answer: 2
+},
+{
+q: "You want to analyze large datasets stored in Cloud Storage using SQL without loading the data into a database. What should you do?",
+options: [
+"Use Cloud Dataproc to run SQL queries on the data.",
+"Use BigQuery external tables to query the data directly.",
+"Import the data into Cloud SQL and run queries.",
+"Convert the data into spreadsheets and analyze manually."
+],
+answer: 1
+}
+,
+{
+q: "You are running an application on Compute Engine that needs to securely call Google Cloud APIs. You want to avoid managing service account keys. What should you do?",
+options: [
+"Create a service account key and store it securely on the VM.",
+"Use the default Compute Engine service account and grant it the required IAM roles.",
+"Use OAuth 2.0 with a user account for authentication.",
+"Store API credentials in Cloud Storage and read them at runtime."
+],
+answer: 1
+},
+{
+q: "You want to reduce costs for non-critical workloads that can tolerate interruptions. These workloads run on Compute Engine and do not require high availability. What should you do?",
+options: [
+"Use standard VM instances with autoscaling.",
+"Use preemptible VM instances.",
+"Use sole-tenant nodes.",
+"Use larger machine types to reduce runtime."
+],
+answer: 1
+},
+{
+q: "You are designing a solution that requires a fully managed, scalable NoSQL document database with strong consistency for single-region workloads. Which Google Cloud service should you use?",
+options: [
+"Cloud Bigtable",
+"Cloud Spanner",
+"Cloud Firestore in Native mode",
+"Cloud Datastore"
+],
+answer: 2
+},
+{
+q: "You want to make sure that only authorized users can SSH into your Compute Engine instances. You want centralized user management and auditability. What should you do?",
+options: [
+"Use project-wide SSH keys and distribute private keys securely.",
+"Use OS Login and manage access using IAM roles.",
+"Create individual local Linux users on each VM.",
+"Use custom firewall rules to restrict SSH access."
+],
+answer: 1
+},
+{
+q: "You are running workloads in multiple Google Cloud projects and want to centrally manage network connectivity between them. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Use VPC Network Peering between all projects.",
+"Use Shared VPC to centrally manage networking.",
+"Create VPN tunnels between all projects.",
+"Use Cloud Interconnect between projects."
+],
+answer: 1
+},
+{
+q: "You need to deploy a web application that uses WebSockets and must scale automatically based on traffic. You want to minimize infrastructure management. What should you do?",
+options: [
+"Deploy the application on Cloud Run.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Compute Engine with a managed instance group.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 0
+},
+{
+q: "You want to store backups that are accessed very infrequently and can tolerate higher access latency, at the lowest possible cost. Which Cloud Storage class should you use?",
+options: [
+"Standard",
+"Nearline",
+"Coldline",
+"Archive"
+],
+answer: 3
+},
+{
+q: "You are designing a solution that requires private connectivity between your on-premises environment and Google Cloud with consistent network performance. Which service should you use?",
+options: [
+"Cloud VPN",
+"Direct Peering",
+"Dedicated Interconnect",
+"Carrier Peering"
+],
+answer: 2
+},
+{
+q: "You want to automatically rotate secrets used by your applications without changing application code. What should you do?",
+options: [
+"Store secrets in environment variables.",
+"Store secrets in Cloud Storage and rotate manually.",
+"Use Secret Manager and configure automatic rotation.",
+"Encrypt secrets manually and store them in source control."
+],
+answer: 2
+},
+{
+q: "You want to allow users to authenticate to your application using multiple identity providers such as Google, Facebook, and email/password. You want to minimize authentication complexity. What should you do?",
+options: [
+"Implement custom OAuth logic for each provider.",
+"Use Identity-Aware Proxy (IAP).",
+"Use Firebase Authentication.",
+"Use Cloud Identity only."
+],
+answer: 2
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

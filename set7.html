@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 121 to 140</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You want to expose an internal application running on Compute Engine to other services in the same VPC while preventing access from the public internet. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Assign only internal IP addresses to the Compute Engine instances.",
+"Expose the application using a public load balancer and firewall rules.",
+"Enable Identity-Aware Proxy (IAP) for the application.",
+"Use Cloud NAT to restrict access."
+],
+answer: 0
+},
+{
+q: "You need to design a highly available solution for a stateless application running on Compute Engine. The application should automatically scale based on demand and recover from failures. What should you do?",
+options: [
+"Deploy the application on a single large VM with manual scaling.",
+"Use an unmanaged instance group with autoscaling scripts.",
+"Use a managed instance group with autoscaling and an HTTP(S) load balancer.",
+"Deploy the application on App Engine Standard environment."
+],
+answer: 2
+},
+{
+q: "You want to control which Google Cloud APIs can be called from resources inside your VPC network to protect against data exfiltration. What should you do?",
+options: [
+"Use VPC Service Controls to create a service perimeter.",
+"Disable APIs in the API Library.",
+"Restrict access using firewall rules.",
+"Use IAM roles to control API usage."
+],
+answer: 0
+},
+{
+q: "You are running a BigQuery workload that processes large datasets every night. You want to reduce query costs while maintaining performance. What should you do?",
+options: [
+"Use SELECT * for all queries.",
+"Partition and cluster your BigQuery tables.",
+"Export data to Cloud Storage before querying.",
+"Run queries manually during off-peak hours."
+],
+answer: 1
+},
+{
+q: "You want to migrate an on-premises MySQL database to Google Cloud with minimal downtime. What should you do?",
+options: [
+"Export the database to SQL files and import them into Cloud SQL.",
+"Use Database Migration Service to migrate the database to Cloud SQL.",
+"Back up the database and restore it on Compute Engine.",
+"Recreate the schema manually in Cloud SQL."
+],
+answer: 1
+},
+{
+q: "You want to give a team temporary access to view objects in a Cloud Storage bucket without granting long-term permissions. What should you do?",
+options: [
+"Create signed URLs for the objects with an expiration time.",
+"Grant the team the Storage Object Viewer role.",
+"Make the bucket public temporarily.",
+"Copy the objects to another bucket."
+],
+answer: 0
+},
+{
+q: "You are designing a solution that requires real-time stream processing of data from multiple sources at scale. Which Google Cloud service should you use?",
+options: [
+"Cloud Pub/Sub",
+"Cloud Dataflow",
+"Cloud Scheduler",
+"Cloud Functions"
+],
+answer: 1
+},
+{
+q: "You want to ensure that Compute Engine VMs automatically restart if they crash and remain available during host maintenance. What should you do?",
+options: [
+"Enable automatic restart and set On-host maintenance to Migrate VM.",
+"Enable automatic restart and set On-host maintenance to Terminate VM.",
+"Disable automatic restart and rely on snapshots.",
+"Use preemptible VM instances."
+],
+answer: 0
+},
+{
+q: "You need to allow a Google Kubernetes Engine (GKE) cluster in one project to access a Cloud SQL instance in another project securely. What should you do?",
+options: [
+"Use Cloud SQL Auth Proxy with a service account that has access to the Cloud SQL instance.",
+"Expose Cloud SQL using a public IP address.",
+"Peer the VPCs and connect directly using internal IP.",
+"Use database credentials stored in Kubernetes Secrets only."
+],
+answer: 0
+},
+{
+q: "You want to monitor application performance and errors for a web service running on Google Cloud with minimal configuration. What should you do?",
+options: [
+"Install and configure third-party monitoring agents.",
+"Use Cloud Monitoring and Cloud Logging.",
+"Enable debug logging for all services.",
+"Export logs to BigQuery and analyze manually."
+],
+answer: 1
+}
+,
+{
+q: "You want to deploy a containerized web application that requires HTTPS and autoscaling. The application will receive unpredictable traffic spikes. You want to minimize operational overhead. What should you do?",
+options: [
+"Deploy the application on Compute Engine using a managed instance group and configure autoscaling.",
+"Deploy the application on Google Kubernetes Engine and configure an Ingress controller.",
+"Deploy the application on Cloud Run and enable HTTPS.",
+"Deploy the application on App Engine flexible environment."
+],
+answer: 2
+},
+{
+q: "You are using Cloud Storage buckets to store sensitive data. You want to ensure that only requests coming from your VPC network can access the data. What should you do?",
+options: [
+"Use VPC Service Controls to create a service perimeter around Cloud Storage.",
+"Make the bucket private and use IAM roles only.",
+"Enable Private Google Access on the subnet.",
+"Use Cloud Armor to restrict access."
+],
+answer: 0
+},
+{
+q: "You need to process large batches of data stored in Cloud Storage using Apache Beam. You want the solution to be serverless and scale automatically. What should you do?",
+options: [
+"Run the Apache Beam pipeline on Compute Engine.",
+"Run the Apache Beam pipeline on Google Kubernetes Engine.",
+"Use Cloud Dataflow to run the Apache Beam pipeline.",
+"Use Cloud Dataproc to run the Apache Beam pipeline."
+],
+answer: 2
+},
+{
+q: "You want to provide a secure way for users to authenticate to your application using their Google identities. You want to minimize custom authentication code. What should you do?",
+options: [
+"Use OAuth 2.0 directly in your application.",
+"Use Identity-Aware Proxy (IAP) in front of your application.",
+"Implement a custom authentication service.",
+"Use Firebase Authentication with email and password."
+],
+answer: 1
+},
+{
+q: "You are running a multi-tier application on Compute Engine. You want to restrict network communication so that only specific tiers can communicate with each other. What should you do?",
+options: [
+"Create firewall rules using network tags or service accounts to control traffic between tiers.",
+"Place each tier in a separate project.",
+"Use Cloud NAT to restrict communication.",
+"Use separate regions for each tier."
+],
+answer: 0
+},
+{
+q: "You want to move an existing on-premises application to Google Cloud with minimal changes. The application requires a fixed IP address and runs continuously. What should you do?",
+options: [
+"Deploy the application on Compute Engine and assign a static external IP address.",
+"Deploy the application on Cloud Run and configure a custom domain.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 0
+},
+{
+q: "You want to ensure that only approved container images can be deployed to your Google Kubernetes Engine cluster. What should you do?",
+options: [
+"Use Binary Authorization to enforce image policies.",
+"Use IAM roles to restrict who can deploy pods.",
+"Scan images manually before deployment.",
+"Store images in a private Container Registry only."
+],
+answer: 0
+},
+{
+q: "You are designing a logging solution that needs to collect logs from multiple Google Cloud projects and store them centrally for analysis. What should you do?",
+options: [
+"Export logs from each project to a centralized BigQuery dataset.",
+"Rely on default Cloud Logging retention in each project.",
+"Use Cloud Monitoring dashboards only.",
+"Export logs to Cloud Storage buckets in each project."
+],
+answer: 0
+},
+{
+q: "You want to deploy a REST API that needs to scale automatically and handle authentication using JSON Web Tokens (JWT). You want to minimize infrastructure management. What should you do?",
+options: [
+"Deploy the API on Compute Engine with a custom authentication layer.",
+"Deploy the API on Cloud Run and implement JWT validation in the application.",
+"Deploy the API on App Engine flexible environment.",
+"Deploy the API on Google Kubernetes Engine."
+],
+answer: 1
+},
+{
+q: "You need to ensure that data stored in Cloud Storage is retained for a minimum of 7 years for compliance reasons and cannot be deleted during this period. What should you do?",
+options: [
+"Enable Object Versioning on the bucket.",
+"Configure Object Lifecycle Management rules.",
+"Use Bucket Lock with a retention policy.",
+"Back up the data regularly to another bucket."
+],
+answer: 2
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>

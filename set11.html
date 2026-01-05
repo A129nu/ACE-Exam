@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ACE Questions 1–20 (Verbatim)</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; }
+.container { width:85%; margin:auto; background:#fff; padding:20px; }
+.question { margin-bottom:25px; }
+.options label { display:block; margin-left:20px; cursor:pointer; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.answer { margin-left:20px; font-style:italic; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Google Associate Cloud Engineer – Questions 201 to 220</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+q: "You want to deploy a stateless application that processes HTTP requests and automatically scales to handle traffic spikes. You want to minimize infrastructure management. What should you do?",
+options: [
+"Deploy the application on Compute Engine using a managed instance group.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You need to ensure that a Google Kubernetes Engine (GKE) cluster is upgraded automatically to supported versions with minimal operational effort. What should you do?",
+options: [
+"Manually upgrade the cluster using gcloud.",
+"Enable node auto-upgrade for the cluster.",
+"Enable cluster autoscaling.",
+"Recreate the cluster periodically."
+],
+answer: 1
+},
+{
+q: "You want to control which services can be accessed from within your VPC to reduce the risk of data exfiltration. What should you do?",
+options: [
+"Use firewall rules to restrict outbound traffic.",
+"Disable APIs that are not required.",
+"Use VPC Service Controls to define a service perimeter.",
+"Use IAM roles to restrict service access."
+],
+answer: 2
+},
+{
+q: "You are migrating an on-premises database to Google Cloud and require minimal downtime during the migration. What should you do?",
+options: [
+"Export the database and import it into Cloud SQL.",
+"Use Database Migration Service for continuous replication.",
+"Back up the database and restore it on Compute Engine.",
+"Recreate the database schema manually."
+],
+answer: 1
+},
+{
+q: "You want to provide developers with the ability to deploy applications to Google Cloud, but prevent them from modifying billing information. What should you do?",
+options: [
+"Grant the Project Editor role to developers.",
+"Grant the Billing Account User role to developers.",
+"Grant developers roles without billing permissions, such as Project Developer, and restrict billing roles.",
+"Assign developers the Project Viewer role."
+],
+answer: 2
+},
+{
+q: "You need to process messages asynchronously with retry logic and at-least-once delivery. Which Google Cloud service should you use?",
+options: [
+"Cloud Pub/Sub",
+"Cloud Tasks",
+"Cloud Scheduler",
+"Cloud Functions"
+],
+answer: 1
+},
+{
+q: "You are running a Cloud Run service that needs to securely access a Cloud SQL database. You want to follow best practices. What should you do?",
+options: [
+"Connect using the Cloud SQL Auth Proxy.",
+"Use the database public IP address.",
+"Store database credentials in environment variables.",
+"Allow unauthenticated access to the database."
+],
+answer: 0
+},
+{
+q: "You want to ensure that all Compute Engine instances in your organization comply with security policies such as disabling serial port access. What should you do?",
+options: [
+"Manually configure each VM after creation.",
+"Use startup scripts to enforce settings.",
+"Use Organization Policy constraints to enforce the setting.",
+"Use firewall rules to restrict access."
+],
+answer: 2
+},
+{
+q: "You need to store data that will be accessed infrequently but must be retrieved within milliseconds when needed. Which Cloud Storage class should you use?",
+options: [
+"Standard",
+"Nearline",
+"Coldline",
+"Archive"
+],
+answer: 1
+},
+{
+q: "You want to centrally manage user identities and access to Google Cloud resources using groups. What should you do?",
+options: [
+"Create Google Groups in Cloud Identity and assign IAM roles to the groups.",
+"Assign IAM roles directly to individual users.",
+"Use service accounts instead of user accounts.",
+"Create custom IAM roles for each user."
+],
+answer: 0
+}
+,
+{
+q: "You are deploying a latency-sensitive application on Compute Engine. The application needs very fast disk I/O, but the data does not need to persist after the VM stops. What should you do?",
+options: [
+"Use a standard persistent disk.",
+"Use a balanced persistent disk.",
+"Use Local SSD for the VM.",
+"Use Cloud Filestore."
+],
+answer: 2
+},
+{
+q: "You want to restrict access to Google Cloud resources based on user attributes such as department and job role. You want a centrally managed solution. What should you do?",
+options: [
+"Assign IAM roles directly to individual users.",
+"Use IAM Conditions with attribute-based access control.",
+"Create separate projects for each department.",
+"Use firewall rules to restrict access."
+],
+answer: 1
+},
+{
+q: "You need to expose a web application running on Google Kubernetes Engine (GKE) to the internet using HTTPS. You want to follow Google-recommended practices. What should you do?",
+options: [
+"Create a Service of type NodePort and expose port 443.",
+"Create a Service of type LoadBalancer.",
+"Create an Ingress resource backed by an HTTP(S) load balancer.",
+"Expose the application using a TCP proxy load balancer."
+],
+answer: 2
+},
+{
+q: "You are designing a solution that requires a highly scalable key-value store with very low latency for reads and writes. Which Google Cloud service should you use?",
+options: [
+"Cloud SQL",
+"Cloud Firestore",
+"Cloud Bigtable",
+"Cloud Spanner"
+],
+answer: 2
+},
+{
+q: "You want to automate the cleanup of unused resources in your Google Cloud projects to reduce costs. What should you do?",
+options: [
+"Manually review and delete unused resources.",
+"Use Cloud Scheduler with Cloud Functions to identify and delete unused resources.",
+"Disable billing temporarily.",
+"Export billing data and analyze manually."
+],
+answer: 1
+},
+{
+q: "You want to deploy an application that requires background processing and can scale automatically with minimal infrastructure management. What should you do?",
+options: [
+"Deploy the application on Compute Engine with cron jobs.",
+"Deploy the application on App Engine standard environment.",
+"Deploy the application on Cloud Run.",
+"Deploy the application on Google Kubernetes Engine."
+],
+answer: 2
+},
+{
+q: "You need to ensure that audit logs for all projects in your organization are retained for compliance and cannot be altered. What should you do?",
+options: [
+"Rely on default Cloud Logging retention.",
+"Export audit logs to a Cloud Storage bucket with retention policies enabled.",
+"Export logs to BigQuery for analysis.",
+"Store logs locally on Compute Engine."
+],
+answer: 1
+},
+{
+q: "You are running a Google Kubernetes Engine (GKE) cluster and want to prevent containers from running as root. What should you do?",
+options: [
+"Use Pod Security Policies or Pod Security Standards to enforce non-root execution.",
+"Create separate node pools for non-root containers.",
+"Use firewall rules to restrict container privileges.",
+"Manually review container configurations."
+],
+answer: 0
+},
+{
+q: "You want to allow a third-party service to publish messages to a Cloud Pub/Sub topic without giving it broader project access. What should you do?",
+options: [
+"Grant the service the Project Editor role.",
+"Grant the service the Pub/Sub Publisher role on the topic.",
+"Grant the service the Pub/Sub Subscriber role on the topic.",
+"Use a user account to publish messages."
+],
+answer: 1
+},
+{
+q: "You are designing a solution that requires scheduled execution of tasks at specific times. Which Google Cloud service should you use?",
+options: [
+"Cloud Tasks",
+"Cloud Scheduler",
+"Cloud Pub/Sub",
+"Cloud Functions"
+],
+answer: 1
+}
+
+
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, i) => {
+  let html = `<div class="question"><b>${i+1}. ${q.q}</b><div class="options">`;
+  q.options.forEach((opt, idx) => {
+    html += `<label><input type="radio" name="q${i}" onclick="check(${i},${idx})"> ${opt}</label>`;
+  });
+  html += `<div id="res${i}"></div></div></div>`;
+  quiz.innerHTML += html;
+});
+
+function check(qi, sel) {
+  const r = document.getElementById("res"+qi);
+  if (sel === QUESTIONS[qi].answer) {
+    r.innerHTML = "<span class='correct'>✔ Correct</span>";
+  } else {
+    r.innerHTML = "<span class='wrong'>✘ Wrong</span><div class='answer'>Correct Answer: <b>"
+      + QUESTIONS[qi].options[QUESTIONS[qi].answer] + "</b></div>";
+  }
+}
+</script>
+
+</body>
+</html>
